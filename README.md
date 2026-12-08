@@ -1,0 +1,108 @@
+# Ganesha · Yoga y meditación
+
+## 1. Descripción del proyecto
+
+Ganesha es una tienda online de productos de yoga y meditación.
+
+El objetivo es desarrollar una aplicación web en PHP que permita gestionar un catálogo de productos mediante operaciones CRUD y controlar el acceso mediante usuarios y roles.
+
+## 2. Tecnologías utilizadas
+
+- PHP 8.2.36
+- Apache
+- PostgreSQL 12
+- Docker y Docker Compose
+- Adminer
+- Composer
+- Git y GitHub
+- Visual Studio Code
+
+### Librerías
+
+- vlucas/phpdotenv: 5.8.1
+- ramsey/uuid: 4.10.0
+- PHPUnit: 9.6.39
+
+## 3. Estructura del proyecto
+
+- public/: páginas públicas de la aplicación.
+- public/uploads/: imágenes de productos subidas desde la aplicación.
+- src/config/: configuración de la aplicación.
+- src/models/: clases modelo.
+- src/services/: servicios de la aplicación.
+- database/init.sql: creación de tablas y datos iniciales.
+- tests/: pruebas automatizadas.
+- vendor/: dependencias generadas por Composer.
+- .env: variables de entorno.
+- .gitignore: archivos excluidos del repositorio.
+- composer.json: configuración de dependencias.
+- composer.lock: versiones instaladas de las dependencias.
+- Dockerfile: configuración de la imagen PHP y Apache.
+- docker-compose.yml: configuración de los servicios Docker.
+
+## 4. Desarrollo del proyecto
+
+### Fase 0. Preparación del entorno
+
+1. Creación de la estructura de carpetas y archivos del proyecto.
+2. Configuración de .gitignore para excluir las dependencias, las imágenes subidas y las credenciales.
+3. Preparación de los archivos de configuración del entorno y las dependencias (.env, composer.json y Dockerfile).
+4. Configuración de los servicios Docker y personalización de los nombres de los contenedores para evitar conflictos con otros proyectos.
+5. Preparación del archivo init.sql con la estructura de la base de datos y los datos de ejemplo.
+
+### Configuración de Docker
+
+Construcción de la imagen y arranque de los contenedores:
+
+```bash
+docker compose up -d --build
+```
+
+Contenedores del proyecto:
+
+- ganesha_php_app
+- ganesha_postgres_db
+- ganesha_adminer
+
+Comprobación de los contenedores activos:
+
+```bash
+docker compose ps
+```
+
+### Instalación de dependencias
+
+```bash
+docker exec -it ganesha_php_app composer install
+```
+
+Composer genera automáticamente la carpeta vendor y el archivo composer.lock.
+
+### Comprobación de la base de datos
+
+Acceso a Adminer desde http://localhost:8081 y comprobación de la conexión con PostgreSQL.
+
+La base de datos ganesha contiene cuatro tablas:
+
+- productos
+- categorias
+- usuarios
+- user_roles
+
+Se ha comprobado la creación de las tablas, las secuencias y los registros de ejemplo de productos.
+
+### Comprobación de PHP
+
+```bash
+docker exec -it ganesha_php_app php -v
+```
+
+Versión instalada: PHP 8.2.36.
+
+## 5. Autoría
+
+Davinia Ródenas Laprada
+
+## 6. Licencia
+
+Uso educativo.
