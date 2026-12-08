@@ -103,6 +103,10 @@ Versión instalada: PHP 8.2.36.
 
 Davinia Ródenas Laprada
 
+GitHub: [OniriaInfinita](https://github.com/OniriaInfinita)
+
+Repositorio: [Ganesha](https://github.com/OniriaInfinita/Ganesha)
+
 ## 6. Licencia
 
 Uso educativo.
