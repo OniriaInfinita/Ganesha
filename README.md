@@ -50,6 +50,13 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 4. Configuración de los servicios Docker y personalización de los nombres de los contenedores para evitar conflictos con otros proyectos.
 5. Preparación del archivo init.sql con la estructura de la base de datos y los datos de ejemplo.
 
+### Fase 1. Modelos, servicios y conexión a la base de datos
+
+1. Creación de las clases modelo `Categoria.php`, `Producto.php` y `User.php`, con sus atributos, constructores y métodos mágicos de acceso.
+2. Implementación de `CategoriasService.php` y preparación de la estructura inicial de `ProductosService.php`, `UsersService.php` y `SessionService.php`.
+3. Configuración de la clase `Config.php` mediante el patrón Singleton, utilizando Dotenv para cargar las variables de entorno y PDO para establecer la conexión con PostgreSQL.
+4. Comprobación satisfactoria de la conexión a la base de datos mediante un archivo PHP temporal, eliminado una vez finalizadas las pruebas.
+
 ### Configuración de Docker
 
 Construcción de la imagen y arranque de los contenedores:
