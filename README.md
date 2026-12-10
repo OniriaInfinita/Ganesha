@@ -57,6 +57,14 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 3. Configuración de la clase `Config.php` mediante el patrón Singleton, utilizando Dotenv para cargar las variables de entorno y PDO para establecer la conexión con PostgreSQL.
 4. Comprobación satisfactoria de la conexión a la base de datos mediante un archivo PHP temporal, eliminado una vez finalizadas las pruebas.
 
+### Fase 2. CRUD de productos: listado, búsqueda y creación
+
+1. Implementación de los métodos `findAllWithCategoryName()`, `findById()` y `save()` en `ProductosService.php`.
+2. Creación de los archivos reutilizables `header.php` y `footer.php`, utilizando Bootstrap y personalizando el diseño de Ganesha.
+3. Implementación de `index.php` para mostrar el listado de productos y realizar búsquedas por marca o modelo.
+4. Implementación de `create.php` para crear nuevos productos mediante un formulario con categorías obtenidas de la base de datos.
+5. Comprobación satisfactoria del listado, la búsqueda y la inserción de productos en PostgreSQL.
+
 ### Configuración de Docker
 
 Construcción de la imagen y arranque de los contenedores:
