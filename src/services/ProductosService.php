@@ -136,5 +136,56 @@ class ProductosService
         );
 
         return $stmt->execute();
+    }   
+
+    public function update(Producto $producto)
+    {
+        $producto->updatedAt = date('Y-m-d H:i:s');
+
+        $sql = "UPDATE productos
+                SET marca = :marca,
+                    modelo = :modelo,
+                    descripcion = :descripcion,
+                    precio = :precio,
+                    stock = :stock,
+                    categoria_id = :categoria_id,
+                    updated_at = :updated_at
+                WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql); 
+        
+        $stmt->bindValue(':marca', $producto->marca, PDO::PARAM_STR);
+        $stmt->bindValue(':modelo', $producto->modelo, PDO::PARAM_STR);
+        $stmt->bindValue(':descripcion', $producto->descripcion, PDO::PARAM_STR);
+        $stmt->bindValue(':precio', (string) $producto->precio, PDO::PARAM_STR);
+        $stmt->bindValue(':stock', $producto->stock, PDO::PARAM_INT);
+
+        $stmt->bindValue(
+            ':categoria_id',
+            $producto->categoriaId,
+            $producto->categoriaId === null ? PDO::PARAM_NULL : PDO::PARAM_STR
+        );
+
+        $stmt->bindValue(':updated_at', $producto->updatedAt, PDO::PARAM_STR);
+        $stmt->bindValue(':id', $producto->id, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->rowCount() > 0;
     }
+
+    public function deleteById($id)
+    {
+        $sql = "DELETE FROM productos
+                WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->rowCount() > 0;
+    }
+    
 }

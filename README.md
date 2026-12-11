@@ -65,6 +65,16 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 4. Implementación de `create.php` para crear nuevos productos mediante un formulario con categorías obtenidas de la base de datos.
 5. Comprobación satisfactoria del listado, la búsqueda y la inserción de productos en PostgreSQL.
 
+### Fase 3. CRUD de productos: detalles, edición y eliminación
+
+1. Implementación de los métodos `update()` y `deleteById()` en `ProductosService.php`.
+2. Creación de `details.php` para consultar la información de un producto.
+3. Implementación de `update.php` con un formulario prerrellenado, validación de datos y mensajes de error individuales.
+4. Implementación de `delete.php` para eliminar productos mediante peticiones POST.
+5. Incorporación de los botones de detalles, edición y eliminación en `index.php`.
+6. Implementación de mensajes de confirmación y error para las operaciones de actualización y eliminación.
+7. Comprobación satisfactoria del funcionamiento del CRUD de productos en PostgreSQL.
+
 ### Configuración de Docker
 
 Construcción de la imagen y arranque de los contenedores:

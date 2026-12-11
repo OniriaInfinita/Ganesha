@@ -22,6 +22,20 @@ require_once __DIR__ . '/header.php';
 
 <h1>Materiales de Yoga y Meditación</h1>
 
+<?php if (($_GET['deleted'] ?? '') === '1') { ?>
+
+    <div class="alert alert-success">
+        Producto eliminado correctamente.
+    </div>
+
+<?php } elseif (($_GET['deleted'] ?? '') === '0') { ?>
+
+    <div class="alert alert-danger">
+        No se ha podido eliminar el producto.
+    </div>
+
+<?php } ?>
+
 <form method="get" action="index.php" class="d-flex gap-2 my-4">
 
     <input type="search"
@@ -54,6 +68,7 @@ require_once __DIR__ . '/header.php';
                 <th>Categoría</th>
                 <th>Precio</th>
                 <th>Stock</th>
+                <th>Acciones</th>
             </tr>
         </thead>
 
@@ -80,6 +95,31 @@ require_once __DIR__ . '/header.php';
                     <td><?php echo $producto->precio; ?> €</td>
 
                     <td><?php echo $producto->stock; ?></td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                            <a href="details.php?id=<?php echo $producto->id; ?>"
+                            class="btn btn-info btn-sm">
+                                Detalles
+                            </a>
+
+                            <a href="update.php?id=<?php echo $producto->id; ?>"
+                            class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form method="post"
+                                action="delete.php?id=<?php echo $producto->id; ?>">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
                 </tr>
 
             <?php } ?>
