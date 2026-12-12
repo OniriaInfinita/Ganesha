@@ -75,6 +75,18 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 6. Implementación de mensajes de confirmación y error para las operaciones de actualización y eliminación.
 7. Comprobación satisfactoria del funcionamiento del CRUD de productos en PostgreSQL.
 
+### Fase 4. Autenticación, sesiones y control de permisos
+
+1. Implementación de `UsersService.php` mediante el patrón Singleton.
+2. Autenticación de usuarios mediante `password_verify()` y recuperación de sus roles.
+3. Implementación de `SessionService.php` mediante el patrón Singleton.
+4. Gestión de sesiones y caducidad tras una hora de inactividad.
+5. Creación de `login.php` y `logout.php`.
+6. Adaptación de `header.php` para mostrar el usuario y las opciones de Login y Logout.
+7. Adaptación de `index.php` para mostrar la bienvenida, el número de visitas y la fecha del último login.
+8. Protección de `create.php`, `update.php` y `delete.php` mediante el rol `ADMIN`.
+9. Comprobación de la autenticación y las restricciones de acceso según los permisos del usuario.
+
 ### Configuración de Docker
 
 Construcción de la imagen y arranque de los contenedores:

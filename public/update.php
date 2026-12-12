@@ -4,11 +4,22 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../src/config/Config.php';
 require_once __DIR__ . '/../src/services/ProductosService.php';
 require_once __DIR__ . '/../src/services/CategoriasService.php';
+require_once __DIR__ . '/../src/services/SessionService.php';
 
 use config\Config;
 use services\ProductosService;
 use services\CategoriasService;
 use models\Producto;
+use services\SessionService;
+
+// Obtener la instancia de la sesión
+$session = SessionService::getInstance();
+
+// Comprobar los permisos de administrador
+if (!$session->isAdmin()) {
+    header('Location: index.php?permission=0');
+    exit;
+}
 
 $config = Config::getInstance();
 

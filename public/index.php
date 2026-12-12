@@ -3,14 +3,22 @@
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../src/config/Config.php';
 require_once __DIR__ . '/../src/services/ProductosService.php';
+require_once __DIR__ . '/../src/services/SessionService.php';
 
 use config\Config;
 use services\ProductosService;
 use models\Producto;
+use services\SessionService;
 
 $config = Config::getInstance();
 
 $productosService = new ProductosService($config->db);
+
+// Obtener la instancia de la sesión
+$session = SessionService::getInstance();
+
+// Incrementar el contador de visitas al listado
+$session->incrementVisits();
 
 $search = $_GET['search'] ?? null;
 
@@ -21,6 +29,21 @@ require_once __DIR__ . '/header.php';
 ?>
 
 <h1>Materiales de Yoga y Meditación</h1>
+
+<!-- Mensaje personalizado de bienvenida -->
+<p>
+    Bienvenido/a,
+    <?php echo htmlspecialchars($session->getUsername()); ?>
+</p>
+
+<!-- Aviso si el usuario no tiene permisos -->
+<?php if (($_GET['permission'] ?? '') === '0') { ?>
+
+    <div class="alert alert-warning">
+        No tienes permisos para realizar esta operación.
+    </div>
+
+<?php } ?>
 
 <?php if (($_GET['deleted'] ?? '') === '1') { ?>
 
@@ -133,6 +156,23 @@ require_once __DIR__ . '/header.php';
 <a href="create.php" class="btn btn-success">
     + Nuevo producto
 </a>
+
+<!-- Mostrar información si el usuario está autenticado -->
+<?php if ($session->isLoggedIn()) { ?>
+
+    <div class="mt-4">
+        <p>
+            Número de visitas:
+            <?php echo $session->getVisits(); ?>
+        </p>
+
+        <p>
+            Último login:
+            <?php echo htmlspecialchars($session->getLastLogin()); ?>
+        </p>
+    </div>
+
+<?php } ?>
 
 <?php
 

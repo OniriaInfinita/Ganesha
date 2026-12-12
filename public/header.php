@@ -1,3 +1,14 @@
+<?php
+
+require_once __DIR__ . '/../src/services/SessionService.php';
+
+use services\SessionService;
+
+// Obtener la instancia de la sesión
+$session = SessionService::getInstance();
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -74,9 +85,25 @@
                     </li>
                 </ul>
 
-                <span class="navbar-text text-white">
-                    Invitado
-                </span>
+    <!-- Mostrar Login o Logout según el estado de la sesión -->
+    <?php if ($session->isLoggedIn()) { ?>
+
+        <a class="nav-link text-white me-3" href="logout.php">
+            Logout
+        </a>
+
+    <?php } else { ?>
+
+        <a class="nav-link text-white me-3" href="login.php">
+            Login
+        </a>
+
+    <?php } ?>
+
+    <!-- Mostrar el nombre del usuario -->
+    <span class="navbar-text text-white">
+        <?php echo htmlspecialchars($session->getUsername()); ?>
+    </span>
 
             </div>
         </div>
