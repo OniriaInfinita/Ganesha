@@ -130,6 +130,10 @@ cp .env.example .env
 
 Editar el archivo .env para configurar las variables de entorno y establecer la contraseña de PostgreSQL.
 
+Mantener POSTGRES_HOST=postgres-db y POSTGRES_PORT=5432, ya que PHP se conecta a PostgreSQL mediante la red interna de Docker.
+
+La aplicación está configurada para utilizar el puerto 8080, Adminer el 8081 y PostgreSQL el 5432. Estos puertos deben estar disponibles en el equipo.
+
 
 ### Configuración de Docker
 
@@ -229,6 +233,11 @@ docker compose down
 
 Los datos de PostgreSQL se conservan mediante el volumen db_data.
 
+### Verificación de la instalación
+
+Se ha comprobado la instalación del proyecto desde un repositorio clonado, utilizando contenedores, puertos y un volumen de PostgreSQL independientes.
+
+Se ha verificado correctamente la instalación de las dependencias, la inicialización de la base de datos, la visualización del catálogo con sus imágenes y la autenticación del usuario administrador.
 
 ## 5. Autoría
 
