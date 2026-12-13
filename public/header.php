@@ -46,6 +46,70 @@ $session = SessionService::getInstance();
             background-color: #4b7562;
             border-color: #4b7562;
         }
+
+        /* Botones de acciones en tonos pastel */
+
+        .btn-info {
+            background-color: #d2e7db;
+            border-color: #d2e7db;
+            color: #29433a;
+        }
+
+        .btn-warning {
+            background-color: #e3d8f1;
+            border-color: #e3d8f1;
+            color: #29433a;
+        }
+
+        .btn-secondary {
+            background-color: #dce8f3;
+            border-color: #dce8f3;
+            color: #29433a;
+        }
+
+        .btn-danger {
+            background-color: #f2d6dc;
+            border-color: #f2d6dc;
+            color: #29433a;
+        }
+
+        /* Colores al pasar el ratón */
+
+        .btn-info:hover {
+            background-color: #b7d5c4;
+            border-color: #b7d5c4;
+            color: #29433a;
+        }
+
+        .btn-warning:hover {
+            background-color: #cdbce6;
+            border-color: #cdbce6;
+            color: #29433a;
+        }
+
+        .btn-secondary:hover {
+            background-color: #c3d6e8;
+            border-color: #c3d6e8;
+            color: #29433a;
+        }
+
+        .btn-danger:hover {
+            background-color: #e8bbc5;
+            border-color: #e8bbc5;
+            color: #29433a;
+        }
+
+        /* Separación entre las columnas de la tabla */
+        .table th,
+        .table td {
+            padding: 12px;
+        }
+
+        /* Evitar saltos de línea en precios y botones de acciones */
+        .table td:nth-child(7),
+        .table td:last-child .btn {
+            white-space: nowrap;
+        }
     </style>
 </head>
 

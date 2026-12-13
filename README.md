@@ -16,6 +16,8 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 - Composer
 - Git y GitHub
 - Visual Studio Code
+- Bootstrap 5.3.3
+- PDO
 
 ### Librerías
 
@@ -26,15 +28,15 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 ## 3. Estructura del proyecto
 
 - public/: páginas públicas de la aplicación.
-- public/uploads/: imágenes de productos subidas desde la aplicación.
+- public/uploads/: imágenes iniciales del catálogo e imágenes subidas desde la aplicación.
 - src/config/: configuración de la aplicación.
 - src/models/: clases modelo.
 - src/services/: servicios de la aplicación.
-- database/init.sql: creación de tablas y datos iniciales.
+- database/init.sql: creación de tablas, usuarios y roles de prueba, categorías y productos iniciales de Ganesha.
 - tests/: pruebas automatizadas.
 - vendor/: dependencias generadas por Composer.
-- .env: variables de entorno.
-- .gitignore: archivos excluidos del repositorio.
+- .env: variables de entorno y credenciales de conexión a la base de datos.
+- .gitignore: exclusión de las dependencias de Composer y las credenciales del entorno.
 - composer.json: configuración de dependencias.
 - composer.lock: versiones instaladas de las dependencias.
 - Dockerfile: configuración de la imagen PHP y Apache.
@@ -87,6 +89,48 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 8. Protección de `create.php`, `update.php` y `delete.php` mediante el rol `ADMIN`.
 9. Comprobación de la autenticación y las restricciones de acceso según los permisos del usuario.
 
+### Fase 5. Gestión de imágenes y personalización del catálogo
+
+1. Creación de `update-image.php` para mostrar el formulario de actualización de la imagen de un producto.
+2. Implementación de `update_image_file.php` para procesar la subida de imágenes, validando el tipo MIME y la extensión del archivo.
+3. Almacenamiento de las imágenes en `public/uploads/`, utilizando el UUID del producto como nombre del archivo.
+4. Adaptación del método `update()` de `ProductosService.php` para actualizar también la imagen del producto.
+5. Incorporación del botón Cambiar imagen y de los mensajes de error en `index.php`.
+6. Protección de la actualización de imágenes mediante el rol `ADMIN`.
+7. Adaptación de `delete.php` para eliminar la imagen personalizada asociada al producto.
+8. Personalización del diseño mediante colores pastel, revisión del footer y comprobación del diseño responsive.
+9. Personalización del catálogo con siete productos de yoga y meditación y cinco categorías.
+10. Actualización de `database/init.sql` con los datos definitivos del catálogo.
+11. Modificación de `.gitignore` para incluir las imágenes iniciales de los productos en el repositorio.
+12. Comprobación del funcionamiento de la subida y eliminación de imágenes, los permisos de usuario y la sintaxis de los archivos PHP.
+
+### Requisitos previos
+
+- Git.
+- Docker y Docker Compose.
+- Navegador web.
+- Puertos 8080, 8081 y el puerto configurado para PostgreSQL disponibles.
+
+No es necesario instalar PHP, Apache, PostgreSQL ni Composer directamente en el equipo, ya que se ejecutan dentro de los contenedores Docker.
+
+### Descarga y configuración del proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/OniriaInfinita/Ganesha.git
+cd Ganesha
+```
+
+Crear el archivo .env a partir de la plantilla proporcionada:
+
+```bash
+cp .env.example .env
+```
+
+Editar el archivo .env para configurar las variables de entorno y establecer la contraseña de PostgreSQL.
+
+
 ### Configuración de Docker
 
 Construcción de la imagen y arranque de los contenedores:
@@ -113,20 +157,29 @@ docker compose ps
 docker exec -it ganesha_php_app composer install
 ```
 
-Composer genera automáticamente la carpeta vendor y el archivo composer.lock.
+Composer genera automáticamente la carpeta vendor utilizando las versiones de las dependencias definidas en composer.lock.
 
-### Comprobación de la base de datos
+### Inicialización de la base de datos
 
-Acceso a Adminer desde http://localhost:8081 y comprobación de la conexión con PostgreSQL.
+PostgreSQL ejecuta automáticamente el archivo database/init.sql durante la primera inicialización de la base de datos.
 
-La base de datos ganesha contiene cuatro tablas:
+Este archivo crea las cuatro tablas del proyecto:
 
 - productos
 - categorias
 - usuarios
 - user_roles
 
-Se ha comprobado la creación de las tablas, las secuencias y los registros de ejemplo de productos.
+También incorpora los siete productos iniciales de Ganesha, las cinco categorías y los usuarios y roles de prueba.
+
+### Permisos de escritura de las imágenes
+
+En Linux, configurar los permisos de la carpeta de imágenes para permitir la subida de archivos desde PHP:
+
+```bash
+docker exec -u root ganesha_php_app chgrp www-data /var/www/html/public/uploads
+docker exec -u root ganesha_php_app chmod 775 /var/www/html/public/uploads
+```
 
 ### Comprobación de PHP
 
@@ -134,7 +187,48 @@ Se ha comprobado la creación de las tablas, las secuencias y los registros de e
 docker exec -it ganesha_php_app php -v
 ```
 
-Versión instalada: PHP 8.2.36.
+Versión utilizada durante el desarrollo: PHP 8.2.36.
+
+### Acceso a la aplicación
+
+- Ganesha: http://localhost:8080
+- Adminer: http://localhost:8081
+
+Para acceder a PostgreSQL desde Adminer:
+
+- Sistema: PostgreSQL.
+- Servidor: postgres-db.
+- Usuario: el configurado en POSTGRES_USER.
+- Contraseña: la configurada en POSTGRES_PASSWORD.
+- Base de datos: ganesha.
+
+### Uso básico de la aplicación
+
+La aplicación permite consultar el catálogo, buscar productos por marca o modelo y visualizar sus detalles.
+
+Los usuarios administradores también pueden crear, editar y eliminar productos, así como actualizar sus imágenes.
+
+Los invitados y los usuarios sin el rol ADMIN únicamente pueden realizar consultas.
+
+### Usuarios de prueba
+
+| Usuario | Contraseña | Permisos |
+|---|---|---|
+| admin | Admin1 | Administración |
+| user | User1 | Consulta |
+| test | Test1 | Consulta |
+| otro | Otro1 | Sin rol asignado |
+
+Para finalizar la sesión, utilizar la opción Logout del menú de navegación.
+
+### Detener los contenedores
+
+```bash
+docker compose down
+```
+
+Los datos de PostgreSQL se conservan mediante el volumen db_data.
+
 
 ## 5. Autoría
 

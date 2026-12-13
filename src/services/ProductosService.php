@@ -146,6 +146,7 @@ class ProductosService
                 SET marca = :marca,
                     modelo = :modelo,
                     descripcion = :descripcion,
+                    imagen = :imagen,
                     precio = :precio,
                     stock = :stock,
                     categoria_id = :categoria_id,
@@ -157,6 +158,7 @@ class ProductosService
         $stmt->bindValue(':marca', $producto->marca, PDO::PARAM_STR);
         $stmt->bindValue(':modelo', $producto->modelo, PDO::PARAM_STR);
         $stmt->bindValue(':descripcion', $producto->descripcion, PDO::PARAM_STR);
+        $stmt->bindValue(':imagen', $producto->imagen, PDO::PARAM_STR);
         $stmt->bindValue(':precio', (string) $producto->precio, PDO::PARAM_STR);
         $stmt->bindValue(':stock', $producto->stock, PDO::PARAM_INT);
 

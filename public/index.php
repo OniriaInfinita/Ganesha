@@ -45,6 +45,14 @@ require_once __DIR__ . '/header.php';
 
 <?php } ?>
 
+<?php if (($_GET['image_error'] ?? '') === '1') { ?>
+
+    <div class="alert alert-danger">
+        No se ha podido actualizar la imagen.
+    </div>
+
+<?php } ?>
+
 <?php if (($_GET['deleted'] ?? '') === '1') { ?>
 
     <div class="alert alert-success">
@@ -131,6 +139,9 @@ require_once __DIR__ . '/header.php';
                             class="btn btn-warning btn-sm">
                                 Editar
                             </a>
+
+                            <a href="update-image.php?id=<?php echo $producto->id; ?>"
+                            class="btn btn-secondary btn-sm">Cambiar imagen</a>
 
                             <form method="post"
                                 action="delete.php?id=<?php echo $producto->id; ?>">

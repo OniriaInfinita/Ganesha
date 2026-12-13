@@ -41,6 +41,29 @@ if ($producto === null) {
     exit;
 }
 
+// Obtener la extensión de la imagen
+$extension = pathinfo($producto->imagen ?? '', PATHINFO_EXTENSION);
+
+// Comprobar si es una imagen personalizada
+if (in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
+
+    $nombreImagen = $producto->uuid . '.' . $extension;
+
+    if ($producto->imagen === $config->uploadUrl . $nombreImagen) {
+
+        $rutaImagen = $config->uploadPath . $nombreImagen;
+
+        // Eliminar la imagen si existe
+        if (is_file($rutaImagen)) {
+
+            if (!unlink($rutaImagen)) {
+                header('Location: index.php?deleted=0');
+                exit;
+            }
+        }
+    }
+}
+
 try {
     if ($productosService->deleteById($id)) {
         header('Location: index.php?deleted=1');
