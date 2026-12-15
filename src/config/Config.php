@@ -15,7 +15,7 @@ class Config
     private $postgresPassword;
     private $postgresHost;
     private $postgresPort;
-    private $db;
+    private $db; // objeto PDO que representa la conexión
 
     private $rootPath;
     private $uploadPath;

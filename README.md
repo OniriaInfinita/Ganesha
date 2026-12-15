@@ -25,6 +25,8 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 - ramsey/uuid: 4.10.0
 - PHPUnit: 9.6.39
 
+PHPUnit está instalado como dependencia de desarrollo. Las pruebas realizadas en esta versión del proyecto son manuales y están documentadas en la carpeta `tests/`.
+
 ## 3. Estructura del proyecto
 
 - public/: páginas públicas de la aplicación.
@@ -33,7 +35,7 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 - src/models/: clases modelo.
 - src/services/: servicios de la aplicación.
 - database/init.sql: creación de tablas, usuarios y roles de prueba, categorías y productos iniciales de Ganesha.
-- tests/: pruebas automatizadas.
+- `tests/`: pruebas manuales de funcionamiento y capturas organizadas por fases.
 - vendor/: dependencias generadas por Composer.
 - .env: variables de entorno y credenciales de conexión a la base de datos.
 - .gitignore: exclusión de las dependencias de Composer y las credenciales del entorno.
@@ -47,10 +49,10 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 ### Fase 0. Preparación del entorno
 
 1. Creación de la estructura de carpetas y archivos del proyecto.
-2. Configuración de .gitignore para excluir las dependencias, las imágenes subidas y las credenciales.
-3. Preparación de los archivos de configuración del entorno y las dependencias (.env, composer.json y Dockerfile).
-4. Configuración de los servicios Docker y personalización de los nombres de los contenedores para evitar conflictos con otros proyectos.
-5. Preparación del archivo init.sql con la estructura de la base de datos y los datos de ejemplo.
+2. Configuración de `.gitignore` para excluir las dependencias y las credenciales, conservando las imágenes del catálogo.
+3. Preparación de los archivos `.env`, `composer.json`, `Dockerfile` y `docker-compose.yml`, adaptándolos al proyecto Ganesha.
+4. Preparación del archivo `init.sql` con la estructura de la base de datos y los datos de ejemplo.
+5. Arranque de los contenedores Docker e instalación de las dependencias mediante `composer install`, generando automáticamente `vendor/` y `composer.lock`.
 
 ### Fase 1. Modelos, servicios y conexión a la base de datos
 
@@ -63,9 +65,10 @@ El objetivo es desarrollar una aplicación web en PHP que permita gestionar un c
 
 1. Implementación de los métodos `findAllWithCategoryName()`, `findById()` y `save()` en `ProductosService.php`.
 2. Creación de los archivos reutilizables `header.php` y `footer.php`, utilizando Bootstrap y personalizando el diseño de Ganesha.
-3. Implementación de `index.php` para mostrar el listado de productos y realizar búsquedas por marca o modelo.
-4. Implementación de `create.php` para crear nuevos productos mediante un formulario con categorías obtenidas de la base de datos.
-5. Comprobación satisfactoria del listado, la búsqueda y la inserción de productos en PostgreSQL.
+3. Creación de `favicon.ico` a partir de `logo.png`, guardado en `public/` y enlazado en `header.php`.
+4. Implementación de `index.php` para mostrar el listado de productos y realizar búsquedas por marca o modelo.
+5. Implementación de `create.php` para crear nuevos productos mediante un formulario con categorías obtenidas de la base de datos.
+6. Comprobación satisfactoria del listado, la búsqueda y la inserción de productos en PostgreSQL.
 
 ### Fase 3. CRUD de productos: detalles, edición y eliminación
 
@@ -238,6 +241,13 @@ Los datos de PostgreSQL se conservan mediante el volumen db_data.
 Se ha comprobado la instalación del proyecto desde un repositorio clonado, utilizando contenedores, puertos y un volumen de PostgreSQL independientes.
 
 Se ha verificado correctamente la instalación de las dependencias, la inicialización de la base de datos, la visualización del catálogo con sus imágenes y la autenticación del usuario administrador.
+
+### Pruebas de funcionamiento
+
+Las pruebas manuales realizadas durante las seis fases del proyecto
+están documentadas en el siguiente apartado:
+
+[Pruebas de funcionamiento de Ganesha](tests/README.md)
 
 ## 5. Autoría
 

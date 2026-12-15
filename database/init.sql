@@ -31,31 +31,31 @@ CREATE TABLE "productos"
 
 INSERT INTO "productos" ("is_deleted", "precio", "stock", "created_at", "id", "updated_at", "categoria_id", "uuid",
                          "descripcion", "imagen", "marca", "modelo")
-VALUES ('f', 12.95, 15, '2023-11-02 11:43:24.722473', 1, '2026-12-13 14:45:04',
+VALUES ('f', 12.95, 15, '2026-12-13 14:45:04', 1, '2026-12-13 14:45:04',
         'bb51d00d-13fb-4b09-acc9-948185636f79', '19135792-b778-441f-871e-d6e6096e0ddc',
         'Bloque de yoga de corcho natural con mandala',
         'http://localhost:8080/uploads/19135792-b778-441f-871e-d6e6096e0ddc.jpeg',
         'Prana', 'Bloque Namasté'),
 
-       ('f', 34.95, 6, '2023-11-02 11:43:24.722473', 2, '2026-12-13 14:59:37',
+       ('f', 34.95, 6, '2026-12-13 14:59:37', 2, '2026-12-13 14:59:37',
         '9def16db-362b-44c4-9fc9-77117758b5b0', '662ed342-de99-45c6-8463-446989aab9c8',
         'Cuenco tibetano con grabado',
         'http://localhost:8080/uploads/662ed342-de99-45c6-8463-446989aab9c8.png',
         'Ananda', 'Cuenco Om'),
 
-       ('f', 39.95, 8, '2023-11-02 11:43:24.722473', 3, '2026-12-13 15:04:29',
+       ('f', 39.95, 8, '2026-12-13 15:04:29', 3, '2026-12-13 15:04:29',
         'bb51d00d-13fb-4b09-acc9-948185636f79', 'b79182ad-91c3-46e8-90b9-268164596a72',
         'Cojín cilíndrico de apoyo para yoga restaurativo',
         'http://localhost:8080/uploads/b79182ad-91c3-46e8-90b9-268164596a72.jpeg',
         'Ganesha', 'Bolster Sakura'),
 
-       ('f', 4.95, 30, '2023-11-02 11:43:24.722473', 4, '2026-12-13 15:09:51',
+       ('f', 4.95, 30, '2026-12-13 15:09:51', 4, '2026-12-13 15:09:51',
         '6dbcbf5e-8e1c-47cc-8578-7b0a33ebc154', '4fa72b3f-dca2-4fd8-b803-dffacf148c10',
         'Incienso natural de sándalo en varillas. Caja de 20 unidades.',
         'http://localhost:8080/uploads/4fa72b3f-dca2-4fd8-b803-dffacf148c10.jpeg',
         'Sattva', 'Incienso Sándalo'),
 
-       ('f', 19.95, 12, '2023-11-02 11:43:24.722473', 5, '2026-12-13 15:12:21',
+       ('f', 19.95, 12, '2026-12-13 15:12:21', 5, '2026-12-13 15:12:21',
         '8c5c06ba-49d6-46b6-85cc-8246c0f362bc', '1e2584d8-db52-45da-b2d6-4203637ea78e',
         'Japa mala de cuentas multicolor inspirado en los siete chakras',
         'http://localhost:8080/uploads/1e2584d8-db52-45da-b2d6-4203637ea78e.jpeg',

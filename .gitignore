@@ -1,2 +1,8 @@
+# No subir las librerías de Composer
 /vendor/
+
+# No subir las credenciales de la base de datos
 .env
+
+# No ignoro /public/uploads/ porque quiero conservar
+# las imágenes iniciales de mi tienda en GitHub.
